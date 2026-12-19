@@ -1,0 +1,6 @@
+{
+  "name": "StudyDeck — Góc ôn thi & Flashcard thông minh",
+  "description": "Ứng dụng học flashcard lật thẻ 3D, kiểm tra trắc nghiệm chấm điểm tức thì và theo dõi tiến độ ôn thi lưu trữ cục bộ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
