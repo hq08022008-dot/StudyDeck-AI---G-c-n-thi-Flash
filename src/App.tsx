@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Flame, Moon, Plus, Sun } from 'lucide-react';
 import { AIGeneratorModal, AIGeneratorMode } from './components/AIGeneratorModal';
+import { BrandLogo } from './components/BrandLogo';
 import { BulkImportModal } from './components/BulkImportModal';
 import { ConfirmModal } from './components/ConfirmModal';
 import { DashboardView } from './components/DashboardView';
@@ -586,16 +587,22 @@ export default function App() {
       {/* Top Bar: Strict 3-Zone Contract */}
       <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Logo + Wordmark */}
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
               setActiveTab('dashboard');
             }}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
           >
-            StudyDeck
+            <BrandLogo
+              variant="icon"
+              className="h-9 w-9 rounded-xl shadow-xs transition-transform group-hover:scale-105"
+            />
+            <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              StudyDeck <span className="text-teal-600 dark:text-teal-400">AI</span>
+            </span>
           </a>
 
           {/* Zone 2: Single-line Navigation Links */}
@@ -813,6 +820,29 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Subtle Brand Footer */}
+      <footer className="mt-10 border-t border-slate-200/80 bg-white/60 dark:border-slate-800/80 dark:bg-slate-900/40">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6">
+          <div className="flex items-center gap-3">
+            <BrandLogo variant="full" className="h-11 w-11 shrink-0 rounded-xl shadow-xs" />
+            <div>
+              <p className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                StudyDeck <span className="text-teal-600 dark:text-teal-400">AI</span>
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Góc ôn thi &amp; Flashcard thông minh
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Lưu tiến độ tự động trên trình duyệt
+            <span aria-hidden="true"> · </span>
+            Hỗ trợ xuất/nhập JSON sao lưu
+          </p>
+        </div>
+      </footer>
 
       {/* Modals */}
       <DeckFormModal

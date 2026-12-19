@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AppData, Deck } from '../types';
 import { AIGeneratorMode } from './AIGeneratorModal';
+import { BrandLogo } from './BrandLogo';
 import {
   formatDateTimeVN,
   formatDuration,
@@ -74,13 +75,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     <div className="space-y-8">
       {/* Page Heading & Backup Controls */}
       <section className="flex flex-col gap-4 border-b border-slate-200 pb-6 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-            Tổng quan ôn tập
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Theo dõi mức độ ghi nhớ từng bộ thẻ, chuỗi ngày học liên tiếp và kết quả kiểm tra.
-          </p>
+        <div className="flex items-center gap-4">
+          <BrandLogo
+            variant="full"
+            className="hidden h-16 w-16 shrink-0 rounded-2xl shadow-sm sm:block"
+          />
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
+              Tổng quan ôn tập
+            </h1>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Theo dõi mức độ ghi nhớ từng bộ thẻ, chuỗi ngày học liên tiếp và kết quả kiểm tra.
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
